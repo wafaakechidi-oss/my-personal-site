@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Bio - Wafaa</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff0f6; /* وردي فاتح */
+    color: #333;
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 0 15px;
+  }
+  h1, h2 {
+    color: #d36ca5;
+    text-align: center;
+  }
+  h2 {
+    margin-top: 30px;
+    border-bottom: 2px solid #d36ca5;
+    padding-bottom: 6px;
+  }
+  p, li {
+    font-size: 1.1em;
+    line-height: 1.5;
+  }
+  .section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-top: 20px;
+    box-shadow: 0 3px 6px rgba(211,108,165,0.3);
+  }
+  button {
+    background-color: #ffb6c1;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    margin: 10px 8px 0 8px;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #d36ca5;
+  }
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  ul li {
+    background-color: #ffe4ec;
+    margin: 8px 0;
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.25s ease;
+  }
+  ul li:hover {
+    background-color: #f5badb;
+  }
+  ul li.selected {
+    background-color: #d36ca5;
+    color: white;
+  }
+  .result {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #d36ca5;
+    margin-top: 20px;
+    text-align: center;
+  }
+  /* نصوص ثانوية */
+  .small-text {
+    font-size: 0.95em;
+    color: #666;
+    margin-top: 8px;
+  }
+  /* فقرة مركزية */
+  .centered {
+    text-align: center;
+    margin-top: 40px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Welcome to my world 🌸<br>مرحباً بك في عالمي</h1>
+
+  <div class="section">
+    <h2>About me / نبذة عني</h2>
+    <p>I’m that girl who’s obsessed with herself. She loves everything that makes her happy, and she doesn’t care about your opinion or anybody else’s opinion of her.</p>
+    <p>أنا تلك الفتاة المهووسة بنفسها، التي تحب كل ما يجعلها سعيدة، ولا تهتم برأيك أو برأي أي شخص آخر عنها.</p>
+  </div>
+
+  <div class="section" id="knowMeSection">
+    <h2>Do you know me? / هل تعرفني؟</h2>
+    <p>
+      <button onclick="knowMeAnswer('no')">No ❌</button>
+      <button onclick="knowMeAnswer('yes')">Yes ✅</button>
+    </p>
+    <p id="knowMeResponse" class="result"></p>
+    <p class="small-text">If you choose “No”: Here’s something about me — I love coffee ☕ the most.<br>إذا اخترت "لا": إليك شيئاً عني — أكثر شيء أحبه هو القهوة ☕.</p>
+  </div>
+
+  <div class="section">
+    <h2>Fun question 🎯 / سؤال ممتع</h2>
+    <p>If you could describe me in one word, what would it be?<br>إذا كان عليك أن تصفني بكلمة واحدة، ماذا ستكون؟</p>
+  </div>
+
+  <div class="section" id="quizSection">
+    <h2>Mini quiz 📝 / اختبار صغير</h2>
+
+    <p><strong>Question 1:</strong> What’s my favorite place to relax? / ما هو مكاني المفضل للاسترخاء؟</p>
+    <ul>
+      <li onclick="selectAnswer(this, 1)">🏖 Beach (الشاطئ)</li>
+      <li onclick="selectAnswer(this, 1)">🏞 Nature (الطبيعة)</li>
+      <li onclick="selectAnswer(this, 1)">🏠 Home (المنزل)</li>
+    </ul>
+
+    <p><strong>Question 2:</strong> Which one do I love more? / أيّهما أحب أكثر؟</p>
+    <ul>
+      <li onclick="selectAnswer(this, 2)">📸 Photography</li>
+      <li onclick="selectAnswer(this, 2)">📚 Reading</li>
+      <li onclick="selectAnswer(this, 2)">🎶 Music</li>
+    </ul>
+
+    <p><strong>Question 3:</strong> What’s my favorite time of the day? / ما هو وقتي المفضل في اليوم؟</p>
+    <ul>
+      <li onclick="selectAnswer(this, 3)">🌅 Morning (الصباح)</li>
+      <li onclick="selectAnswer(this, 3)">🌞 Afternoon (بعد الظهر)</li>
+      <li onclick="selectAnswer(this, 3)">🌙 Night (الليل)</li>
+    </ul>
+
+    <button onclick="submitQuiz()">Submit / أرسل</button>
+    <p id="quizResult" class="result"></p>
+
+    <p class="small-text">نتيجة الاختبار:<br>✅ "You know Wafaa well!"<br>❌ "You still need to know her more."</p>
+  </div>
+
+  <div class="section">
+    <h2>My quote 💬 / اقتباسي</h2>
+    <p>She designed a life she loved and became the energy she wanted to attract.<br>لقد صممت حياة تحبها وأصبحت الطاقة التي أرادت جذبها.</p>
+  </div>
+
+  <p class="centered">💌 Thank you for visiting my profile 💌<br>شكراً لزيارة ملفي</p>
+
+<script>
+  function knowMeAnswer(ans) {
+    const response = document.getElementById('knowMeResponse');
+    if(ans === 'no') {
+      response.textContent = "Here’s something about me — I love coffee ☕ the most. / إليك شيئاً عني — أكثر شيء أحبه هو القهوة ☕.";
+    } else {
+      response.textContent = "You know me well! 😊 / أنت تعرفني جيدًا!";
+    }
+  }
+
+  const userAnswers = {};
+
+  function selectAnswer(elem, questionNum) {
+    // إزالة التحديد من الخيارات الأخرى في نفس السؤال
+    const siblings = elem.parentElement.children;
+    for(let sib of siblings) {
+      sib.classList.remove('selected');
+    }
+    elem.classList.add('selected');
+    userAnswers[questionNum] = elem.textContent;
+  }
+
+  function submitQuiz() {
+    if(!userAnswers[1] || !userAnswers[2] || !userAnswers[3]) {
+      alert('Please answer all questions / الرجاء الإجابة على جميع الأسئلة');
+      return;
+    }
+
+    const correctAnswers = {
+      1: "🏠 Home (المنزل)",
+      2: "📸 Photography",
+      3: "🌙 Night (الليل)"
+    };
+
+    let score = 0;
+    for(let q in correctAnswers) {
+      if(userAnswers[q] && userAnswers[q] === correctAnswers[q]) {
+        score++;
+      }
+    }
+
+    const resultText = document.getElementById('quizResult');
+    if(score === 3) {
+      resultText.textContent = '✅ You know Wafaa well! / أنت تعرف وفاء جيدًا!';
+    } else {
+      resultText.textContent = '❌ You still need to know her more. / لا تزال بحاجة لمعرفة المزيد عنها.';
+    }
+  }
+</script>
+
+</body>
+</html>
